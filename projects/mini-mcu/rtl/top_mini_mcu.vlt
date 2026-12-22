@@ -7,6 +7,8 @@
 //   top_esa_core, is traced. Lint waiver for the AXI4 buses between the
 //   subsystems: each is one struct, so the simulator takes the independent
 //   paths through its fields, across the crossbar, for one combinational loop.
+//   Depending on its version, the simulator reports it on a port of a subsystem
+//   or on the bus signals of the top level.
 // -----------------------------------------------------------------------------
 
 `verilator_config
@@ -15,3 +17,4 @@ tracing_off -scope "tb_top_mini_mcu.dut"
 tracing_on  -scope "tb_top_mini_mcu.dut.cpu_subsystem_i.top_esa_core_i"
 
 lint_off -rule UNOPTFLAT -file "*/rtl/*_subsystem.sv"
+lint_off -rule UNOPTFLAT -file "*/rtl/top_mini_mcu.sv"

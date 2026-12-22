@@ -15,7 +15,7 @@
 //   share the one port of the memory: when both ask, they take turns, a word
 //   each. In front, an atomics adapter resolves the atomic bursts and the
 //   exclusive accesses that the data cache sends for the A extension into
-//   plain reads and writes; it lets one read and one write through at a time.
+//   plain reads and writes; it lets two reads and two writes through at a time.
 // -----------------------------------------------------------------------------
 
 `timescale 1 ns/1 ps
@@ -157,8 +157,8 @@ module memory_subsystem
             .AXI_DATA_WIDTH    (AXI_DATA_WIDTH),
             .AXI_ID_WIDTH      (AXI_ID_WIDTH_SLV),
             .AXI_USER_WIDTH    (AXI_USER_WIDTH),
-            .AXI_MAX_READ_TXNS (1),
-            .AXI_MAX_WRITE_TXNS(1),
+            .AXI_MAX_READ_TXNS (2),
+            .AXI_MAX_WRITE_TXNS(2),
             .RISCV_WORD_WIDTH  (AXI_DATA_WIDTH)
         ) ram_atomics_i (
             .clk_i (clk_i),

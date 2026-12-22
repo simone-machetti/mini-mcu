@@ -203,14 +203,14 @@ Memory model: cache (L2 10, L3 45, DRAM 145 cycles)
                        L2      L3    DRAM   First use
 Instruction reads       0       0      50          50
 Data reads             12       0       2           2
-Data writes           320       0      13          13
+Data writes           322       0      13          13
 ```
 
 What to know:
 
 - **Only the accesses of the core to the RAM wait.** Those to the boot ROM, the debug memory and the peripherals keep their timing. The DMA and the debug module have their own bus ports: they are neither delayed nor counted.
-- **Stores wait too.** The L1 data cache writes every store through to the bus, so stores are most of the accesses: about 330 writes against 14 data reads in hello world.
-- **Run time.** Hello world on the 32-bit core takes 7,425 cycles without the model or with flat, 7,834 with warm, 9,067 with spm and 14,684 with cache.
+- **Stores wait too.** The L1 data cache writes every store through to the bus, so stores are most of the accesses: 335 writes against 14 data reads in hello world.
+- **Run time.** Hello world on the 32-bit core takes 7,424 cycles without the model or with flat, 7,832 with warm, 9,065 with spm and 14,682 with cache.
 - **Timing checks in programs.** A program that checks how late something happens must leave room for the model: the CLINT test accepts a timer interrupt up to 40 ticks late for this reason.
 
 ## ISA tests
